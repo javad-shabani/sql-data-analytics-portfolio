@@ -1,298 +1,92 @@
-# SQL & Data Analytics Portfolio (Oracle / SQL)
+README.md — SQL & Data Analytics Portfolio
+2026-12-17
+README content
+# SQL & Data Analytics Portfolio
 
-**Javad Shabani** — Oracle Database & Data Analytics Specialist
+**Javad Shabani** — Banking IT Management & SQL Data Practice
 
-> Production-grade Oracle SQL for reporting, retention analysis, revenue trending, and safe data cleanup.
-
----
-
-## 👨‍💻 Professional Bio
-
-IT and banking database professional with hands-on experience in **Oracle Database (11g / 19c), PL/SQL, SQL query development, reporting, and automation** in production banking environments.
-
-My work focuses on:
-
-- Writing clean, efficient, and maintainable Oracle SQL queries for business reporting and analysis
-- Building automated data processes and recurring reports to reduce manual effort and error
-- Analyzing customer, transactional, and revenue data to support retention and growth decisions
-- Performing safe production data cleanup and deduplication with controlled, auditable SQL
-- Normalizing and structuring raw transactional data into reliable analytical datasets
-
-**Core principle:** every query in production must be readable, testable, and safe to re-run.
+> Practicing and showcasing practical Oracle SQL queries for business reporting, data extraction, and analytical work.
 
 ---
 
-## 🗂️ Table of Contents
+## About Me
 
-1. [Project Scenario 1: Customer Segmentation & VIP Retention](#-project-scenario-1-customer-segmentation--vip-retention)
-2. [Project Scenario 2: Monthly Revenue & Trend Analysis](#-project-scenario-2-monthly-revenue--trend-analysis)
-3. [Project Scenario 3: Production Data Deduplication & Cleanup](#-project-scenario-3-production-data-deduplication--cleanup)
-4. [Skills](#-skills)
-5. [How to Use This Portfolio](#-how-to-use-this-portfolio)
+IT management professional with **13 years of experience at Bank Maskan**, with a background in banking operations, administrative coordination, and practical reporting needs.
+
+I have experience writing basic and practical **Oracle SQL queries** for data extraction, filtering, joins, and reporting. I am currently expanding my skills in **Data Analytics, Python, and Machine Learning** and building a portfolio through structured practice projects.
+
+My banking background helps me understand business processes and ask practical questions about financial and operational data.
 
 ---
 
-## 📌 Project Scenario 1: Customer Segmentation & VIP Retention
+## What You'll Find Here
 
-### Business objective
+This repository contains practice queries and small portfolio projects based on standard database and business scenarios, including:
 
-Identify the most valuable customers, segment them by purchase behaviour, and flag VIP accounts at churn/retention risk so the business can target retention campaigns instead of contacting everyone.
+1. Customer and transaction aggregations
+2. Basic reporting queries using `GROUP BY`, `HAVING`, and `CASE`
+3. Data filtering and verification
+4. Monthly reporting and simple trend analysis
+5. SQL and Python exercises for data analytics
 
-### Concepts used
+The examples in this repository are learning and portfolio projects. They are based on sample or assumed data structures and are intended to demonstrate the logic of each query clearly.
 
-- `GROUP BY` aggregation per customer
-- `HAVING` to filter on aggregated values (e.g. total spend, order count)
-- `CASE` expressions for segmentation rules
-- `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `EXTRACT` for customer metrics
+---
 
-### Assumed schema
+## Sample Query: Customer Spending and Tiering
+
+This example uses basic SQL aggregation and conditional logic to group customer orders and assign simple customer tiers.
 
 ```sql
-customers (
-  customer_id    NUMBER PRIMARY KEY,
-  customer_name  VARCHAR2(100),
-  segment        VARCHAR2(30)          -- e.g. RETAIL, CORPORATE
-);
-
-orders (
-  order_id       NUMBER PRIMARY KEY,
-  customer_id    NUMBER REFERENCES customers(customer_id),
-  order_date     DATE,
-  amount         NUMBER(14,2),
-  status         VARCHAR2(20)          -- COMPLETED / CANCELLED / ...
-);
-```
-
-### Query
-
-```sql
--- VIP & high-value customer segmentation
 SELECT
     c.customer_id,
     c.customer_name,
-    c.segment,
-    COUNT(o.order_id)                    AS order_count,
-    SUM(o.amount)                        AS total_spend,
-    ROUND(AVG(o.amount), 2)              AS avg_order_value,
-    MIN(o.order_date)                    AS first_order_date,
-    MAX(o.order_date)                    AS last_order_date,
-    months_between(SYSDATE, MAX(o.order_date)) AS months_since_last_order,
+    COUNT(o.order_id)       AS order_count,
+    SUM(o.amount)           AS total_spend,
+    ROUND(AVG(o.amount), 2) AS avg_order_value,
     CASE
-        WHEN SUM(o.amount) >= 100000000 THEN 'PLATINUM'
-        WHEN SUM(o.amount) >=  50000000 THEN 'GOLD'
-        WHEN SUM(o.amount) >=  10000000 THEN 'SILVER'
+        WHEN SUM(o.amount) >= 50000000 THEN 'GOLD'
+        WHEN SUM(o.amount) >= 10000000 THEN 'SILVER'
         ELSE 'STANDARD'
-    END                                  AS vip_tier
+    END AS customer_tier
 FROM customers c
 JOIN orders o
   ON o.customer_id = c.customer_id
 WHERE o.status = 'COMPLETED'
 GROUP BY
     c.customer_id,
-    c.customer_name,
-    c.segment
-HAVING
-    COUNT(o.order_id) >= 5
-    AND SUM(o.amount) >= 10000000
-ORDER BY total_spend DESC;
-```
-
-### Retention-risk variant
-
-High-value customers who have gone quiet — candidates for a retention campaign:
-
-```sql
-SELECT
-    c.customer_id,
-    c.customer_name,
-    COUNT(o.order_id)        AS order_count,
-    SUM(o.amount)            AS total_spend,
-    MAX(o.order_date)        AS last_order_date
-FROM customers c
-JOIN orders o
-  ON o.customer_id = c.customer_id
-WHERE o.status = 'COMPLETED'
-GROUP BY c.customer_id, c.customer_name
+    c.customer_name
 HAVING SUM(o.amount) >= 10000000
-   AND months_between(SYSDATE, MAX(o.order_date)) > 6
 ORDER BY total_spend DESC;
+The table and column names in this example represent an assumed schema. They can be replaced with the names used in a real database.
+
+Skills and Focus Areas
+Area
+Level / Status
+Oracle SQL
+Basic query writing, joins, filtering, aggregations, and reporting
+Banking Domain
+13 years of IT management and administrative experience in banking
+Data Analytics
+Learning and building portfolio projects with SQL and Python
+Python
+Developing skills for data analysis and automation
+Machine Learning
+Familiar with basic concepts and continuing practical study
+
+Current Learning Goals
+Improve analytical SQL skills step by step
+Practice data cleaning and reporting with sample datasets
+Build small projects using Python and pandas
+Connect banking domain knowledge with data analysis
+Document each project clearly and accurately
+
+How to Use This Repository
+The examples can be reviewed as practice exercises. To run a query, create tables that match the assumed schema or adapt the column names to an available sample database.
+Each project will be expanded as the related queries, sample data, explanations, and results are completed and reviewed.
+
+Contact
+Javad Shabani
+Open to remote opportunities related to SQL, reporting, data analysis, and banking technology.
 ```
-
-### ✅ Business value
-
-- Prioritises retention effort on proven high-value customers
-- Gives marketing a ready-made, ranked VIP list with tier labels
-- Surfaces silent-but-valuable accounts before they churn
-
----
-
-## 📌 Project Scenario 2: Monthly Revenue & Trend Analysis
-
-### Business objective
-
-Report monthly revenue, compare it with the previous month, and quantify month-over-month (MoM) growth to track trends and spot drops early.
-
-### Concepts used
-
-- Oracle `CTE` (`WITH ... AS`) for a readable, step-by-step aggregation
-- `TO_CHAR(order_date, 'YYYY-MM')` for monthly bucketing
-- `LAG()` window function to fetch the previous month's revenue
-- MoM change and percentage calculation in a final SELECT layer
-
-### Query
-
-```sql
-WITH monthly_revenue AS (
-    SELECT
-        TO_CHAR(order_date, 'YYYY-MM')   AS revenue_month,
-        SUM(amount)                      AS monthly_revenue
-    FROM orders
-    WHERE status = 'COMPLETED'
-    GROUP BY TO_CHAR(order_date, 'YYYY-MM')
-),
-with_previous AS (
-    SELECT
-        revenue_month,
-        monthly_revenue,
-        LAG(monthly_revenue) OVER (ORDER BY revenue_month)
-                                   AS prev_month_revenue
-    FROM monthly_revenue
-)
-SELECT
-    revenue_month,
-    monthly_revenue,
-    prev_month_revenue,
-    monthly_revenue - prev_month_revenue              AS mom_change,
-    CASE
-        WHEN prev_month_revenue IS NULL
-          OR prev_month_revenue = 0 THEN NULL
-        ELSE ROUND(
-                 (monthly_revenue - prev_month_revenue)
-                 / prev_month_revenue * 100, 2)
-    END                                                AS mom_growth_pct
-FROM with_previous
-ORDER BY revenue_month;
-```
-
-### ✅ Business value
-
-- One clean report for finance/management: month, revenue, change, growth %
-- Trend breaks (negative MoM) are visible immediately
-- The CTE structure makes the logic easy to extend (e.g. add YoY with `LAG(..., 12)`)
-
----
-
-## 📌 Project Scenario 3: Production Data Deduplication & Cleanup
-
-### Business objective
-
-Remove duplicate records from a production table safely — keeping exactly one survivor per duplicate group, with a preview step before anything is deleted.
-
-### Concepts used
-
-- `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` to rank rows within each duplicate group
-- CTE/subquery pattern so duplicates can be **reviewed first**, then deleted by a stable key (`rowid`)
-- Deterministic survivor rule (`ORDER BY` puts the preferred record first)
-
-### Assumed schema
-
-```sql
-customer_contacts (
-  contact_id     NUMBER PRIMARY KEY,
-  customer_id    NUMBER,
-  mobile         VARCHAR2(20),
-  email          VARCHAR2(150),
-  created_at     DATE,
-  source         VARCHAR2(30)
-);
-```
-
-### Step 1 — Preview duplicates (run this first, always)
-
-```sql
-WITH ranked AS (
-    SELECT
-        rowid        AS rid,
-        contact_id,
-        customer_id,
-        mobile,
-        email,
-        ROW_NUMBER() OVER (
-            PARTITION BY customer_id, mobile, email
-            ORDER BY created_at ASC, contact_id ASC
-        ) AS rn
-    FROM customer_contacts
-)
-SELECT *
-FROM ranked
-WHERE rn > 1
-ORDER BY customer_id, mobile, created_at;
-```
-
-> Review the preview output and confirm the survivor rule before deleting:
-> here the **earliest** record (`created_at ASC, contact_id ASC`) is kept.
-
-### Step 2 — Delete duplicates (keep row number 1 in each group)
-
-```sql
-DELETE FROM customer_contacts
-WHERE rowid IN (
-    SELECT rid
-    FROM (
-        SELECT
-            rowid AS rid,
-            ROW_NUMBER() OVER (
-                PARTITION BY customer_id, mobile, email
-                ORDER BY created_at ASC, contact_id ASC
-            ) AS rn
-        FROM customer_contacts
-    )
-    WHERE rn > 1
-);
-
-COMMIT;
-```
-
-### Production safety checklist
-
-- [ ] Run Step 1 preview and save its output for audit
-- [ ] Confirm the survivor rule (`ORDER BY`) matches business expectations
-- [ ] Take a backup / export of the target rows before deleting
-- [ ] Execute inside a transaction; verify row count (`SQL%ROWCOUNT`), then `COMMIT`
-- [ ] Re-run the preview query afterwards — it must return zero rows
-
-### ✅ Business value
-
-- Removes duplicate contacts that corrupt reporting and segmentation counts
-- No surviving record is ever deleted unintentionally — ranking is deterministic
-- Fully auditable: preview → backup → delete → verify
-
----
-
-## 🛠️ Skills
-
-| Area | Details |
-|---|---|
-| **Oracle Database** | Oracle 11g / 19c — administration basics, schema design, performance-aware querying |
-| **PL/SQL** | Procedures, functions, packages, exception handling, bulk operations |
-| **SQL** | Joins, aggregations, `GROUP BY` / `HAVING`, subqueries, CTEs, window functions (`ROW_NUMBER`, `LAG`, `SUM() OVER`), `CASE`, date functions |
-| **Python Automation** | Data extraction & transformation scripts, automated reporting, file/Excel processing, scheduling repetitive database tasks |
-| **Data Normalization** | Structuring raw transactional data into clean, deduplicated, analysis-ready tables (1NF–3NF principles) |
-
----
-
-## ▶️ How to Use This Portfolio
-
-1. Create the demo tables using the **Assumed schema** snippets in each scenario.
-2. Insert sample rows, then run each query top-to-bottom.
-3. For Scenario 3, always run the **preview** query before the `DELETE`.
-
-All queries are plain Oracle SQL (11g/19c compatible) with no vendor-specific extensions, so they run unchanged on any standard Oracle instance.
-
----
-
-## 📬 Contact
-
-**Javad Shabani** — Oracle / SQL Data Analytics
-
-*Portfolio queries are production-pattern examples written for clarity, safety, and reuse.*
+This README is written in GitHub-flavored Markdown. GitHub automatically renders headings, lists, tables, and fenced SQL code blocks in a README file. For more information, see the GitHub README documentation.
